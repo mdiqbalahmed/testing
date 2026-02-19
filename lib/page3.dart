@@ -21,9 +21,7 @@ class _Page3State extends State<Page3> {
   final List<String> apiEndpoints = [
     'https://countriesnow.space/api/v0.1/countries/info?returns=currency,flag,unicodeFlag,dialCode,name,capital,region,subregion',
   ];
-
   int currentApiIndex = 0;
-
   @override
   void initState() {
     super.initState();
@@ -40,7 +38,6 @@ class _Page3State extends State<Page3> {
       });
       return;
     }
-
     try {
       final response = await http
           .get(Uri.parse(apiEndpoints[currentApiIndex]))
@@ -62,11 +59,9 @@ class _Page3State extends State<Page3> {
           // REST Countries API format
           countriesList = data as List<dynamic>;
         }
-
         if (countriesList.isEmpty) {
           throw Exception('No countries data received');
         }
-
         setState(() {
           countries = countriesList;
           // Sort only if we have name data
@@ -131,7 +126,6 @@ class _Page3State extends State<Page3> {
       });
       return;
     }
-
     final results = countries.where((country) {
       final name = _getCountryName(country)?.toLowerCase() ?? '';
       final capital = _getCapital(country)?.toLowerCase() ?? '';
